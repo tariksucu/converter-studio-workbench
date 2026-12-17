@@ -1,0 +1,124 @@
+groups:
+  - name: Workbench Configuration
+    description: Configure local conversion, watched-folder automation, and optional Cloud API access.
+  - name: User and Group Configuration
+    description: Configure the non-root UID/GID used to read and write mounted TrueNAS datasets.
+  - name: Network Configuration
+    description: Configure the Web UI port for Converter Studio Workbench.
+  - name: Storage Configuration
+    description: Mount optional TrueNAS datasets for automatic watched-folder conversion.
+
+portals:
+  web_portal:
+    protocols:
+      - http
+    host:
+      - $node_ip
+    ports:
+      - $variable-network.web_port.port_number
+    path: /
+
+questions:
+  - variable: workbench
+    label: ""
+    group: Workbench Configuration
+    schema:
+      type: dict
+      attrs:
+        - variable: converter_studio_api_key
+          label: Converter Studio API Key (Optional)
+          description: >-
+            Leave empty for 100% offline local conversion. Provide an API key from
+            https://converter.studio/account#api-keys to unlock 615 Cloud formats.
+          schema:
+            type: string
+            private: true
+            default: ""
+        - variable: enable_watcher
+          label: Enable Watched Folder Auto-Converter
+          description: Automatically convert files dropped into the mounted input dataset and save results to the output dataset.
+          schema:
+            type: boolean
+            default: true
+        - variable: watch_rules
+          label: Watched Folder Rules (JSON)
+          description: 'JSON object mapping source extensions to target formats, e.g. {"csv":"json","pdf":"txt","heic":"jpg"}.'
+          schema:
+            type: string
+            default: '{"csv":"json","tsv":"csv","pdf":"txt"}'
+        - variable: watch_use_cloud
+          label: Allow Watched Folder to Use Cloud API
+          description: When enabled with an API key, formats without a local CLI tool fall back to the Converter Studio Cloud API.
+          schema:
+            type: boolean
+            default: false
+
+  - variable: run_as
+    label: ""
+    group: User and Group Configuration
+    schema:
+      type: dict
+      attrs:
+        - variable: user
+          label: User ID
+          schema:
+            type: int
+            default: 1000
+            min: 1000
+            required: true
+        - variable: group
+          label: Group ID
+          schema:
+            type: int
+            default: 1000
+            min: 1000
+            required: true
+
+  - variable: network
+    label: ""
+    group: Network Configuration
+    schema:
+      type: dict
+      attrs:
+        - variable: web_port
+          label: Web UI Port
+          schema:
+            type: dict
+            attrs:
+              - variable: bind_mode
+                label: Bind Mode
+                schema:
+                  type: string
+                  default: published
+                  enum:
+                    - value: published
+                      description: Publish port on the host
+                    - value: expose
+                      description: Expose port for inter-container communication
+              - variable: port_number
+                label: Port Number
+                schema:
+                  type: int
+                  default: 8080
+                  min: 1024
+                  max: 65535
+                  required: true
+
+  - variable: storage
+    label: ""
+    group: Storage Configuration
+    schema:
+      type: dict
+      attrs:
+        - variable: input_dir
+          label: Watched Input Dataset
+          description: Host path mounted read-only to /data/input for automatic file pickup.
+          schema:
+            type: path
+            default: /mnt/tank/converter/input
+        - variable: output_dir
+          label: Converted Output Dataset
+          description: Host path mounted read-write to /data/output for converted files.
+          schema:
+            type: path
+            default: /mnt/tank/converter/output

@@ -1,0 +1,19 @@
+#!/bin/bash
+
+source /usr/share/yunohost/helpers
+
+ynh_script_progression "Restoring Converter Studio Workbench..."
+ynh_restore
+
+chown -R "$app:$app" "$install_dir" "$data_dir"
+if [ -f "$install_dir/.env" ]; then
+    chmod 600 "$install_dir/.env"
+fi
+
+yunohost service add "$app" --description="Converter Studio Self-Hosted Workbench" --log="/var/log/$app/$app.log"
+
+ynh_script_progression "Reloading NGINX and starting $app..."
+ynh_systemctl --service=nginx --action=reload
+ynh_systemctl --service="$app" --action="start" --wait_until="listening on"
+
+ynh_script_progression "Restore of $app completed"

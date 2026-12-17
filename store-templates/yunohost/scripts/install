@@ -1,0 +1,30 @@
+#!/bin/bash
+
+source /usr/share/yunohost/helpers
+
+ynh_script_progression "Setting up Converter Studio Workbench source files..."
+ynh_setup_source --dest_dir="$install_dir"
+
+mkdir -p "$data_dir/input" "$data_dir/output"
+chown -R "$app:$app" "$install_dir" "$data_dir"
+chmod 750 "$data_dir" "$data_dir/input" "$data_dir/output"
+
+if [ -n "${api_key:-}" ]; then
+    umask 0077
+    printf 'CONVERTER_STUDIO_API_KEY=%s\n' "$api_key" > "$install_dir/.env"
+    chown "$app:$app" "$install_dir/.env"
+    chmod 600 "$install_dir/.env"
+fi
+
+ynh_script_progression "Configuring NGINX reverse proxy..."
+ynh_config_add_nginx
+
+ynh_script_progression "Configuring systemd service..."
+ynh_config_add_systemd
+
+yunohost service add "$app" --description="Converter Studio Self-Hosted Workbench" --log="/var/log/$app/$app.log"
+
+ynh_script_progression "Starting Converter Studio Workbench..."
+ynh_systemctl --service="$app" --action="start" --wait_until="listening on"
+
+ynh_script_progression "Installation of $app completed"

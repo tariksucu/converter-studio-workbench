@@ -1,0 +1,31 @@
+[Unit]
+Description=Converter Studio Self-Hosted Workbench (__APP__)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__APP__
+Group=__APP__
+WorkingDirectory=__INSTALL_DIR__
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=__PORT__
+Environment=WATCH_INPUT_DIR=__DATA_DIR__/input
+Environment=WATCH_OUTPUT_DIR=__DATA_DIR__/output
+EnvironmentFile=-__INSTALL_DIR__/.env
+ExecStart=__NODEJS_DIR__/node __INSTALL_DIR__/src/server.mjs
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=__DATA_DIR__
+
+[Install]
+WantedBy=multi-user.target

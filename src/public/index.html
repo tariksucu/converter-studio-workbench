@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Converter Studio Self-Hosted Workbench</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="/icon.svg" alt="Converter Studio Workbench icon">
+        <div>
+          <h1>Converter Studio Workbench</h1>
+          <p>Self-hosted file conversion with local engines and optional Cloud API</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="versionBadge" class="badge">v1.0.0</span>
+        <button id="themeToggle" type="button" class="btn" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" aria-label="Conversion mode">
+        <div class="mode-bar">
+          <div class="segmented" role="group" aria-label="Engine mode">
+            <button id="modeLocalBtn" type="button" aria-pressed="true">Local (Offline)</button>
+            <button id="modeCloudBtn" type="button" aria-pressed="false">Cloud API (615 Formats)</button>
+          </div>
+          <span id="modeSummary" class="mode-hint">Runs 100% locally. No API key or internet required.</span>
+        </div>
+
+        <div id="cloudDisclosure" class="banner banner-warn hidden" role="note">
+          <strong>Cloud mode active:</strong> Sends file to converter.studio API (uses credits).
+          Unlocks all 615 formats including PDF to DOCX/XLSX/PPTX, multilingual OCR, HEIC/RAW, video compression, e-Invoice, and SQL.
+        </div>
+
+        <div id="cloudPanel" class="cloud-panel hidden">
+          <div class="cloud-row">
+            <div class="field">
+              <label for="apiKeyInput">Converter Studio API Key (optional if set via server env)</label>
+              <input id="apiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="cvs_live_... (kept in memory only)">
+            </div>
+            <div class="field">
+              <label for="maxCreditsInput">Max Credits Guard</label>
+              <input id="maxCreditsInput" type="number" min="0" max="10000" value="20">
+            </div>
+            <button id="checkCreditsBtn" type="button" class="btn">Check Credits</button>
+          </div>
+          <div id="accountBox" class="account-pill hidden" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="File conversion">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Select or drop a file to convert">
+          <p class="dropzone-title">Drop a file here or click to browse</p>
+          <p class="dropzone-sub">Local: CSV, TSV, JSON, JSONL + installed OS tools. Cloud: 615 formats up to 95 MB.</p>
+          <input id="fileInput" type="file" class="hidden">
+          <div id="selectedFileMeta" class="file-meta hidden"></div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="sourceFormatInput">Detected Source Format</label>
+            <input id="sourceFormatInput" type="text" placeholder="Auto-detected from file extension">
+          </div>
+          <div class="field">
+            <label for="targetFormatSelect">Target Format</label>
+            <select id="targetFormatSelect"></select>
+          </div>
+          <div id="cloudOcrField" class="field hidden">
+            <label for="ocrSelect">Cloud OCR</label>
+            <select id="ocrSelect">
+              <option value="">Default (off)</option>
+              <option value="true">Enable OCR</option>
+            </select>
+          </div>
+          <div id="cloudQualityField" class="field hidden">
+            <label for="qualitySelect">Cloud Quality Preset</label>
+            <select id="qualitySelect">
+              <option value="">Default</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="small">Small (compressed)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <span id="statusText" class="muted" aria-live="polite">Ready.</span>
+          <button id="convertBtn" type="button" class="btn btn-primary" disabled>Convert File</button>
+        </div>
+
+        <div id="feedbackBanner" class="banner hidden" role="status" aria-live="polite"></div>
+
+        <div id="quoteBox" class="banner banner-warn quote-box hidden">
+          <span id="quoteMessage"></span>
+          <button id="confirmQuoteBtn" type="button" class="btn btn-primary">Confirm &amp; Convert</button>
+        </div>
+      </section>
+
+      <section class="status-grid">
+        <div class="card">
+          <h2>Local Engines &amp; Tools</h2>
+          <div id="toolsList" class="tool-list">
+            <span class="muted">Detecting tools...</span>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Watched Folder Automation</h2>
+          <div id="watcherStatus" class="muted">Checking watcher configuration...</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Recent Conversions (This Session)</h2>
+        <ul id="historyList" class="history-list">
+          <li class="muted">No files converted yet.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Converter Studio Self-Hosted Workbench (MIT License) &middot; Offline-first &middot; Zero telemetry &middot; Docs at converter.studio/developers
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "converter-studio-workbench",
+  "version": "1.0.0",
+  "description": "Self-hosted file conversion workbench with offline local engines, watched NAS folders, and optional Converter Studio Cloud API (615 formats).",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://converter.studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tariksucu/converter-studio-workbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tariksucu/converter-studio-workbench/issues"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/workbench.test.mjs",
+    "pack:release": "node scripts/pack.mjs"
+  },
+  "keywords": [
+    "converter-studio",
+    "file-converter",
+    "self-hosted",
+    "docker",
+    "csv",
+    "json",
+    "pdf",
+    "ffmpeg",
+    "watched-folder",
+    "nas"
+  ]
+}

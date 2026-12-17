@@ -1,0 +1,42 @@
+app_version: 1.0.0
+capabilities: []
+categories:
+  - productivity
+  - media
+description: >-
+  Self-hosted file conversion workbench built for TrueNAS SCALE datasets. Convert
+  CSV, TSV, JSON, JSONL, PDF, audio, and video locally inside your NAS without
+  cloud dependencies, automate conversions with watched ZFS folders, and
+  optionally connect a Converter Studio API key to reach 615 formats including
+  multilingual OCR, HEIC/RAW, and Office documents.
+home: https://converter.studio
+host_mounts: []
+icon: https://raw.githubusercontent.com/tariksucu/converter-studio-workbench/main/src/public/icon.svg
+keywords:
+  - converter
+  - file-conversion
+  - watched-folder
+  - pdf
+  - ffmpeg
+  - csv
+  - json
+  - ocr
+lib_version: 2.1.16
+lib_version_hash: ""
+maintainers:
+  - name: Converter Studio
+    url: https://converter.studio/developers
+name: converter-studio-workbench
+run_as_context:
+  - description: Converter Studio Workbench runs as a non-root Node.js user.
+    gid: 1000
+    group_name: workbench
+    uid: 1000
+    user_name: workbench
+screenshots: []
+sources:
+  - https://github.com/tariksucu/converter-studio-workbench
+  - https://hub.docker.com/r/converterstudio/workbench
+title: Converter Studio Workbench
+train: community
+version: 1.0.0

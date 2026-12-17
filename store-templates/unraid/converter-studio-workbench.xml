@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>Converter-Studio-Workbench</Name>
+  <Repository>converterstudio/workbench:1.0.0</Repository>
+  <Registry>https://hub.docker.com/r/converterstudio/workbench</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://converter.studio/support</Support>
+  <Project>https://converter.studio</Project>
+  <Overview>Offline-first file conversion workbench designed for Unraid shares. Convert CSV, TSV, JSON, JSONL, PDF, audio, and video locally with zero API key, automate share drop-folders with watched input/output paths, and optionally attach a Converter Studio API key to convert across 615 formats including OCR and Office documents.</Overview>
+  <Category>Tools:Utilities Productivity:</Category>
+  <WebUI>http://[IP]:[PORT:8080]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/tariksucu/converter-studio-workbench/main/store-templates/unraid/converter-studio-workbench.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/tariksucu/converter-studio-workbench/main/src/public/icon.svg</Icon>
+  <ExtraParams>--user 1000:1000 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=512m --cap-drop=ALL --security-opt=no-new-privileges:true</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="WebUI Port" Target="8080" Default="8080" Mode="tcp" Description="Web UI and local conversion HTTP port." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Watched Input Share" Target="/data/input" Default="/mnt/user/converter/input" Mode="ro" Description="Optional Unraid share watched for incoming files to auto-convert." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/converter/input</Config>
+  <Config Name="Converted Output Share" Target="/data/output" Default="/mnt/user/converter/output" Mode="rw" Description="Optional Unraid share where converted files are written without overwriting originals." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/converter/output</Config>
+  <Config Name="WATCH_INPUT_DIR" Target="WATCH_INPUT_DIR" Default="/data/input" Mode="" Description="Container path watched for new files (leave blank to disable auto-converter)." Type="Variable" Display="always" Required="false" Mask="false">/data/input</Config>
+  <Config Name="WATCH_OUTPUT_DIR" Target="WATCH_OUTPUT_DIR" Default="/data/output" Mode="" Description="Container output path for auto-converted files." Type="Variable" Display="always" Required="false" Mask="false">/data/output</Config>
+  <Config Name="WATCH_RULES" Target="WATCH_RULES" Default='{"csv":"json","tsv":"csv","pdf":"txt"}' Mode="" Description="JSON mapping of source extensions to target formats for watched-folder automation." Type="Variable" Display="always" Required="false" Mask="false">{"csv":"json","tsv":"csv","pdf":"txt"}</Config>
+  <Config Name="WATCH_USE_CLOUD" Target="WATCH_USE_CLOUD" Default="false" Mode="" Description="Set to true to allow watched-folder fallback to Converter Studio Cloud API for formats without a local engine." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="CONVERTER_STUDIO_API_KEY" Target="CONVERTER_STUDIO_API_KEY" Default="" Mode="" Description="Optional Converter Studio API key (from https://converter.studio/account#api-keys) to unlock 615 Cloud formats." Type="Variable" Display="always" Required="false" Mask="true"/>
+</Container>

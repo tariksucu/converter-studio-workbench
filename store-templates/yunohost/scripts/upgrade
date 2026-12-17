@@ -1,0 +1,21 @@
+#!/bin/bash
+
+source /usr/share/yunohost/helpers
+
+ynh_script_progression "Stopping $app service..."
+ynh_systemctl --service="$app" --action="stop"
+
+ynh_script_progression "Upgrading Converter Studio Workbench source files..."
+ynh_setup_source --dest_dir="$install_dir" --keep=".env"
+
+mkdir -p "$data_dir/input" "$data_dir/output"
+chown -R "$app:$app" "$install_dir" "$data_dir"
+
+ynh_script_progression "Updating NGINX and systemd configuration..."
+ynh_config_add_nginx
+ynh_config_add_systemd
+
+ynh_script_progression "Restarting $app service..."
+ynh_systemctl --service="$app" --action="start" --wait_until="listening on"
+
+ynh_script_progression "Upgrade of $app completed"

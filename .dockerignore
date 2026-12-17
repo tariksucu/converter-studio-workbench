@@ -1,0 +1,13 @@
+.git
+.github
+dist
+test
+store-templates
+scripts
+SUBMISSION.md
+docker-compose.yml
+.env
+.env.*
+node_modules
+*.tar.gz
+*.zip

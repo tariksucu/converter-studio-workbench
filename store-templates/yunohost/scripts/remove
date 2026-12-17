@@ -1,0 +1,16 @@
+#!/bin/bash
+
+source /usr/share/yunohost/helpers
+
+if ynh_hide_warnings yunohost service status "$app" >/dev/null; then
+    ynh_script_progression "Removing $app service integration..."
+    yunohost service remove "$app"
+fi
+
+ynh_script_progression "Removing systemd configuration..."
+ynh_config_remove_systemd
+
+ynh_script_progression "Removing NGINX configuration..."
+ynh_config_remove_nginx
+
+ynh_script_progression "Removal of $app completed"

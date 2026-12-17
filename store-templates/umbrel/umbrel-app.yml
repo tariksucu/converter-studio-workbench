@@ -1,0 +1,30 @@
+manifestVersion: 1
+id: converter-studio-workbench
+category: files
+name: Converter Studio Workbench
+version: "1.0.0"
+tagline: Private home-server file converter with watched folders and optional 615-format Cloud API
+description: >-
+  Turn your Umbrel home server into a private file conversion station. Converter
+  Studio Workbench runs locally out of the box with zero API keys or external
+  tracking, converting CSV, TSV, JSON, JSONL, PDFs, audio, and video right on
+  your device. Drop files into its watched input folder for hands-free
+  background conversion, and optionally enter a Converter Studio API key in the
+  web UI whenever you need heavy Cloud formats like PDF to DOCX/XLSX/PPTX,
+  multilingual OCR, or Apple HEIC/RAW photos.
+developer: Converter Studio
+website: https://converter.studio
+dependencies: []
+repo: https://github.com/tariksucu/converter-studio-workbench
+support: https://converter.studio/support
+port: 8080
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  Initial 1.0.0 release with offline RFC-4180 tabular converter, bundled FFmpeg,
+  qpdf, and Poppler tools, watched-folder auto-converter, and optional Converter
+  Studio Cloud API integration.
+submitter: Converter Studio
+submission: https://github.com/tariksucu/converter-studio-workbench

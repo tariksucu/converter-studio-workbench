@@ -1,0 +1,37 @@
+services:
+  workbench:
+    image: converterstudio/workbench:1.0.0
+    user: "{{ values.run_as.user | default(1000) }}:{{ values.run_as.group | default(1000) }}"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=512m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "{{ values.network.web_port.port_number | default(8080) }}:8080"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8080"
+      CONVERTER_STUDIO_API_KEY: "{{ values.workbench.converter_studio_api_key | default('') }}"
+      WATCH_INPUT_DIR: "{% if values.workbench.enable_watcher | default(true) %}/data/input{% endif %}"
+      WATCH_OUTPUT_DIR: "{% if values.workbench.enable_watcher | default(true) %}/data/output{% endif %}"
+      WATCH_RULES: "{{ values.workbench.watch_rules | default('{\"csv\":\"json\",\"tsv\":\"csv\",\"pdf\":\"txt\"}') }}"
+      WATCH_USE_CLOUD: "{{ 'true' if values.workbench.watch_use_cloud | default(false) else 'false' }}"
+    volumes:
+      - "{{ values.storage.input_dir | default('/mnt/tank/converter/input') }}:/data/input:ro"
+      - "{{ values.storage.output_dir | default('/mnt/tank/converter/output') }}:/data/output:rw"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

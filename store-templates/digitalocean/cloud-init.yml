@@ -1,0 +1,66 @@
+#cloud-config
+# DigitalOcean 1-Click Droplet Cloud-Init for Converter Studio Self-Hosted Workbench
+# Homepage: https://converter.studio
+# Documentation: https://converter.studio/developers
+# Source: https://github.com/tariksucu/converter-studio-workbench
+
+package_update: true
+package_upgrade: false
+
+packages:
+  - docker.io
+  - ufw
+
+write_files:
+  - path: /etc/converter-studio-workbench.env
+    permissions: "0600"
+    owner: root:root
+    content: |
+      HOST=0.0.0.0
+      PORT=8080
+      WATCH_INPUT_DIR=/data/input
+      WATCH_OUTPUT_DIR=/data/output
+      WATCH_RULES={"csv":"json","tsv":"csv","pdf":"txt"}
+      WATCH_USE_CLOUD=false
+      # Optional: paste your API key from https://converter.studio/account#api-keys
+      # CONVERTER_STUDIO_API_KEY=
+
+  - path: /etc/systemd/system/converter-studio-workbench.service
+    permissions: "0644"
+    owner: root:root
+    content: |
+      [Unit]
+      Description=Converter Studio Self-Hosted Workbench
+      After=docker.service network-online.target
+      Requires=docker.service
+
+      [Service]
+      Restart=always
+      RestartSec=5
+      ExecStartPre=-/usr/bin/docker rm -f converter-studio-workbench
+      ExecStart=/usr/bin/docker run --rm --name converter-studio-workbench \
+        --user 1000:1000 \
+        --read-only \
+        --tmpfs /tmp:rw,noexec,nosuid,size=512m \
+        --cap-drop=ALL \
+        --security-opt=no-new-privileges:true \
+        --env-file /etc/converter-studio-workbench.env \
+        -p 8080:8080 \
+        -v /var/lib/converter-studio/input:/data/input:ro \
+        -v /var/lib/converter-studio/output:/data/output:rw \
+        converterstudio/workbench:1.0.0
+      ExecStop=/usr/bin/docker stop converter-studio-workbench
+
+      [Install]
+      WantedBy=multi-user.target
+
+runcmd:
+  - mkdir -p /var/lib/converter-studio/input /var/lib/converter-studio/output
+  - chown -R 1000:1000 /var/lib/converter-studio
+  - ufw allow OpenSSH
+  - ufw allow 8080/tcp
+  - ufw --force enable
+  - systemctl enable --now docker
+  - docker pull converterstudio/workbench:1.0.0
+  - systemctl daemon-reload
+  - systemctl enable --now converter-studio-workbench

@@ -1,0 +1,29 @@
+name: converter-studio-workbench
+region: nyc
+services:
+  - name: workbench
+    image:
+      registry_type: DOCKER_HUB
+      repository: converterstudio/workbench
+      tag: "1.0.0"
+    http_port: 8080
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    health_check:
+      http_path: /health
+      initial_delay_seconds: 10
+      period_seconds: 30
+      timeout_seconds: 5
+      success_threshold: 1
+      failure_threshold: 3
+    envs:
+      - key: HOST
+        value: "0.0.0.0"
+        scope: RUN_TIME
+      - key: PORT
+        value: "8080"
+        scope: RUN_TIME
+      - key: CONVERTER_STUDIO_API_KEY
+        value: ""
+        scope: RUN_TIME
+        type: SECRET
