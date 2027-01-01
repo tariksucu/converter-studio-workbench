@@ -813,7 +813,7 @@ describe('Store templates validation (6 official directories) & IP boundary', ()
     assert.ok(xml.startsWith('<?xml version="1.0" encoding="utf-8"?>'));
     assert.ok(xml.includes('<Container version="2">'));
     assert.ok(xml.includes('</Container>'));
-    assert.ok(xml.includes('<Repository>converterstudio/workbench:1.0.0</Repository>'));
+    assert.ok(xml.includes('<Repository>ghcr.io/tariksucu/converter-studio-workbench:1.0.0</Repository>'));
     assert.ok(xml.includes('<Project>https://converter.studio</Project>'));
     assert.ok(xml.includes('<Support>https://converter.studio/support</Support>'));
     assert.ok(xml.includes('<WebUI>http://[IP]:[PORT:8080]</WebUI>'));
