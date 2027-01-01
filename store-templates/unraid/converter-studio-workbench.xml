@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Container version="2">
   <Name>Converter-Studio-Workbench</Name>
-  <Repository>converterstudio/workbench:1.0.0</Repository>
-  <Registry>https://hub.docker.com/r/converterstudio/workbench</Registry>
+  <Repository>ghcr.io/tariksucu/converter-studio-workbench:1.0.0</Repository>
+  <Registry>https://github.com/tariksucu/converter-studio-workbench/pkgs/container/converter-studio-workbench</Registry>
   <Network>bridge</Network>
   <MyIP/>
   <Shell>sh</Shell>
@@ -13,7 +13,7 @@
   <Category>Tools:Utilities Productivity:</Category>
   <WebUI>http://[IP]:[PORT:8080]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/tariksucu/converter-studio-workbench/main/store-templates/unraid/converter-studio-workbench.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/tariksucu/converter-studio-workbench/main/src/public/icon.svg</Icon>
+  <Icon>https://raw.githubusercontent.com/tariksucu/converter-studio-workbench/main/store-templates/unraid/icon.png</Icon>
   <ExtraParams>--user 1000:1000 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=512m --cap-drop=ALL --security-opt=no-new-privileges:true</ExtraParams>
   <PostArgs/>
   <CPUset/>
